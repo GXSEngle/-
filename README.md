@@ -294,7 +294,7 @@ docs/
 | pnpm | `9`（与 `pnpm-lock.yaml` 的 lockfileVersion 9 匹配） |
 | SPA redirect | `/*` → `/index.html`，状态码 `200` |
 
-`/* → /index.html` 是必需的：本项目使用 React Router 的 history 路由，直接访问或刷新 `/chapter/2`、`/chapter/2/practice`、`/chapter/2/exam` 时，必须由 Netlify 回退到 `index.html`。
+`/* → /index.html` 是必需的：本项目使用 React Router 的 history 路由，直接访问或刷新 `/chapter/2`、`/chapter/2/practice`、`/chapter/2/exam` 时，必须由 Netlify 回退到 `index.html`。除 `netlify.toml` 外，`public/_redirects` 也带了一条相同规则（会被 Vite 复制到 `dist/_redirects`），所以手动拖拽 `dist/` 部署时同样有效。`.nvmrc` 记录本地 Node 版本为 22。
 
 ### 方式 A（推荐）：GitHub 连接 Netlify，自动持续部署
 
