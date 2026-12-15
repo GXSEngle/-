@@ -2,6 +2,10 @@
 
 一本基于朱玮、周光明、朱砾、谢清明《线性代数（第二版）》（科学出版社，ISBN 978-7-03-072939-2）的交互式网页版精读教材。
 
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/GXSEngle/linear-algebra-reading-book)
+
+GitHub 仓库：<https://github.com/GXSEngle/linear-algebra-reading-book>
+
 它不是课程管理平台，也不是讲义幻灯片合集：**第一章「行列式」与第二章「矩阵」都已经按完整教材的标准写成**。第一章包含 6 节正文、8 个可操作数学实验、随堂检验、五层训练、100 分期中风格专项卷；第二章包含 6 节正文（含 2.2 的四个小节与 2.5 的三个小节）、9 个交互实验、43 道原创例题、36 道随堂检验、20 题五层训练，以及一套带计时、自动判分与步骤自评的 100 分综合测试。第三至五章目前只展示真实目录与衔接说明，尚未编写正文——不用空章节凑数。
 
 > 打开网站后默认是第一章；左栏可切换到第二章（或直接打开 `/chapter/2`）。左栏是全书目录与阅读进度，右栏是当前节的本页目录、关键概念、关键公式与考试落点。
@@ -284,6 +288,9 @@ docs/
 
 ## 十一、部署到 GitHub 与 Netlify
 
+GitHub 仓库已创建：<https://github.com/GXSEngle/linear-algebra-reading-book>（公开）。  
+点击上方 **Deploy to Netlify** 按钮，或在 Netlify 后台 **Import an existing project** 选择该仓库，即可完成部署。
+
 项目已经包含 `netlify.toml`，Netlify 会自动使用以下设置：
 
 | 设置 | 值 |
@@ -298,15 +305,15 @@ docs/
 
 ### 方式 A（推荐）：GitHub 连接 Netlify，自动持续部署
 
-1. 在 GitHub 新建空仓库（例如 `linear-algebra-reading-book`），不要勾选“Add a README”。
-2. 在本项目目录推送：
+1. 本仓库已经创建并推送到 GitHub：<https://github.com/GXSEngle/linear-algebra-reading-book>（公开，默认分支 `main`）。
+2. 若将来需要重新初始化远端，可在本项目目录执行：
 
    ```bash
-   git remote add origin https://github.com/<你的用户名>/linear-algebra-reading-book.git
+   git remote add origin https://github.com/GXSEngle/linear-algebra-reading-book.git
    git push -u origin main
    ```
 
-3. 打开 [Netlify](https://app.netlify.com/) → **Add new site** → **Import an existing project** → 选择 GitHub → 选择该仓库。
+3. 打开 [Netlify](https://app.netlify.com/) → **Add new site** → **Import an existing project** → 选择 GitHub → 选择 `GXSEngle/linear-algebra-reading-book`（首次需要授权 Netlify 访问该仓库）。
 4. Build command 填 `pnpm build`，Publish directory 填 `dist`（通常会被 `netlify.toml` 自动识别）；点击 **Deploy site**。
 5. 部署完成后，Netlify 会给出 `https://<随机名>.netlify.app` 地址；可在 **Site configuration → Change site name** 改成自己喜欢的名字。之后每次 `git push` 到 `main` 都会自动重新部署。
 

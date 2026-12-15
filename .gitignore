@@ -15,3 +15,5 @@ _source/exam.pdf
 !.env.example
 coverage/
 *.tsbuildinfo
+.tools/
+.gh/
