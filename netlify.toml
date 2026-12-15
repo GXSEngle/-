@@ -1,0 +1,22 @@
+# Netlify configuration for the linear algebra reading book.
+# Build with pnpm, publish the Vite output, and serve index.html for SPA routes
+# such as /chapter/2 and /chapter/2/exam (React Router history mode).
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "9"
+
+# SPA fallback: Netlify serves existing files first, then falls back to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Hashed Vite assets are safe to cache for a long time.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

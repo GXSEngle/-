@@ -1,0 +1,103 @@
+import type { ComponentType } from 'react';
+import { getChapter, getChapterUtilityPaths } from './book';
+import { ChapterOpener as Ch1Opener } from './ch1/opener';
+import { Section1 as Ch1S1 } from './ch1/s1';
+import { Section2 as Ch1S2 } from './ch1/s2';
+import { Section3 as Ch1S3 } from './ch1/s3';
+import { Section4 as Ch1S4 } from './ch1/s4';
+import { Section5 as Ch1S5 } from './ch1/s5';
+import { Section6 as Ch1S6 } from './ch1/s6';
+import { ChapterOpener as Ch2Opener } from './ch2/opener';
+import { Section1 as Ch2S1 } from './ch2/s1';
+import { Section2 as Ch2S2 } from './ch2/s2';
+import { Section3 as Ch2S3 } from './ch2/s3';
+import { Section4 as Ch2S4 } from './ch2/s4';
+import { Section5 as Ch2S5 } from './ch2/s5';
+import { Section6 as Ch2S6 } from './ch2/s6';
+
+export interface ReadingChapterConfig {
+  opener: ComponentType;
+  sections: Record<string, ComponentType>;
+  endTitle: string;
+  endChecks: string[];
+  endNote: string;
+  practiceLabel: string;
+  examLabel: string;
+  next?: {
+    eyebrow: string;
+    linkLabel: string;
+    to: string;
+  };
+}
+
+export const readingChapters: Record<number, ReadingChapterConfig> = {
+  1: {
+    opener: Ch1Opener,
+    sections: {
+      s1: Ch1S1,
+      s2: Ch1S2,
+      s3: Ch1S3,
+      s4: Ch1S4,
+      s5: Ch1S5,
+      s6: Ch1S6,
+    },
+    endTitle: '合上这一章之前，问自己五个问题。',
+    endChecks: [
+      '看到一个排列，能独立写出逆序数，并判断奇偶性；',
+      '看到二阶、三阶行列式，能先检查符号，再下笔计算；',
+      '面对一个高阶行列式，能先观察结构，再决定“化三角、拆行、展开还是递推”；',
+      '能用替换行解释余子式之和，并说清每一步用了哪条性质；',
+      '能用克拉默法则求唯一解，并判断含参数方程组何时有唯一解。',
+    ],
+    endNote:
+      '如果有一项还不太确定，不必重读整章：回到对应小节，重做那一道例题或实验，再合上书写一次。接下来，用一次分层训练查漏补缺，再用一份仿期中风格的专项卷检验自己。',
+    practiceLabel: '进入五层训练',
+    examLabel: '期中风格专项卷 · 100 分',
+    next: {
+      eyebrow: '下一章 · 已完整编写',
+      linkLabel: '第二章 矩阵：从“一个数”到“一张变换说明书”',
+      to: '/chapter/2',
+    },
+  },
+  2: {
+    opener: Ch2Opener,
+    sections: {
+      s1: Ch2S1,
+      s2: Ch2S2,
+      s3: Ch2S3,
+      s4: Ch2S4,
+      s5: Ch2S5,
+      s6: Ch2S6,
+    },
+    endTitle: '合上这一章之前，问自己六个问题。',
+    endChecks: [
+      '拿到一个矩阵，能说清它的行数、列数、阶数与类型；',
+      '能判断两个矩阵能否相加、能否相乘，并按“行乘列”算对乘积；',
+      '能分清 AB 与 BA、Aᵀ 与 A、A* 与 A⁻¹，不把运算顺序与转置顺序弄反；',
+      '会用 |A| ≠ 0 判断可逆，会用伴随矩阵或初等行变换求逆；',
+      '会把矩阵方程整理成 AX = B、XA = B 或 (A − kE)X = … 的形式并求解；',
+      '会用初等行变换化行阶梯形求秩，并讨论含参数矩阵的秩。',
+    ],
+    endNote:
+      '如果有一项还不太确定，回到对应小节重做例题或实验，再合上书写一次。接下来用五层训练查漏补缺，再用一次带计时的第二章综合测试检验自己。',
+    practiceLabel: '进入第二章五层训练',
+    examLabel: '第二章综合测试 · 100 分',
+    next: {
+      eyebrow: '下一章 · 待编写',
+      linkLabel: '第三章 向量空间：从“一组向量”到“空间的结构”',
+      to: '/chapter/3',
+    },
+  },
+};
+
+export function getReadingConfig(chapterId: number): ReadingChapterConfig | undefined {
+  return readingChapters[chapterId];
+}
+
+export function getReadingUtilityPaths(chapterId: number) {
+  return getChapterUtilityPaths(chapterId);
+}
+
+export function getReadingChapter(chapterId: number) {
+  return getChapter(chapterId);
+}

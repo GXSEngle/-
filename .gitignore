@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vite/
+.pnpm-store/
+*.log
+.DS_Store
+_shots/
+_source/docx_extract/
+_source/exam.pdf
+
+# local / tooling
+.netlify/
+.env
+.env.*
+!.env.example
+coverage/
+*.tsbuildinfo

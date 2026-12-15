@@ -1,0 +1,1867 @@
+/* ==========================================================================
+   Labs A — shared styles for experiments 1.1 / 1.2 / 1.3 / 1.5
+   Scoped under .labsa-* / .labs-a-* so it never leaks into other labs.
+   ========================================================================== */
+
+/* ---------- shared controls ---------- */
+
+.labsa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 13px;
+}
+
+.labsa-toolgroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  min-width: 0;
+}
+
+.labs-a-toolgroup--actions {
+  margin-left: auto;
+}
+
+.labsa-control-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.labsa-preset.is-active,
+.labsa-preset[aria-pressed='true'] {
+  background: var(--teal-wash);
+  border-color: rgba(15, 95, 90, 0.48);
+  color: var(--teal-deep);
+}
+
+.labsa-preset {
+  min-height: 34px;
+}
+
+.labs-a-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.labs-a-hint--after {
+  margin-top: 6px;
+}
+
+.labs-a-hint code {
+  padding: 1px 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--paper-deep);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.lab-note.labsa-note--warm {
+  background: var(--rust-wash);
+  border-left-color: var(--rust);
+  color: var(--rust-deep);
+}
+
+.labsa-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.labsa-notes .labs-a-hint,
+.labsa-notes .lab-hint {
+  margin-top: 0;
+}
+
+/* ---------- matrix wrappers (MatrixEditor sizing) ---------- */
+
+.labsa-matrix-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.labsa-matrix-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.labsa-matrix {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.labs-a-matrix--2x2 {
+  width: 154px;
+}
+
+.labs-a-matrix--3x3 {
+  width: 186px;
+}
+
+.labs-a-matrix--vec {
+  width: auto;
+}
+
+.labs-a-matrix--2x2 .matrix-editor,
+.labs-a-matrix--3x3 .matrix-editor {
+  display: flex;
+  width: 100%;
+}
+
+.labs-a-matrix--2x2 .matrix-editor-inner,
+.labs-a-matrix--3x3 .matrix-editor-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.labs-a-matrix--2x2 .matrix-cell input,
+.labs-a-matrix--3x3 .matrix-cell input {
+  height: 38px;
+  padding: 3px 2px;
+  font-size: 14px;
+}
+
+.labs-a-matrix--2x2 .matrix-col-labels,
+.labs-a-matrix--3x3 .matrix-col-labels {
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.labs-a-matrix--vec .matrix-cell input {
+  height: 32px;
+  font-size: 12.5px;
+}
+
+/* ---------- formula / readout boxes ---------- */
+
+.labs-a-formula-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.labsa-formula-main {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  scrollbar-width: thin;
+}
+
+.labsa-formula-main .tex-inline {
+  white-space: nowrap;
+}
+
+.labsa-formula-sub {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.labsa-formula-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.labsa-formula-sep {
+  color: var(--ink-faint);
+}
+
+/* ---------- swatches & legend helpers ---------- */
+
+.labsa-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  flex: none;
+}
+
+.labsa-swatch.labs-a-swatch--sand {
+  background: var(--sand-light);
+  border: 1px dashed var(--sand-deep);
+}
+
+.labsa-swatch.labs-a-swatch--teal {
+  background: var(--teal);
+}
+
+.labsa-swatch.labs-a-swatch--rust {
+  background: var(--rust);
+}
+
+.labsa-swatch.labs-a-swatch--ink {
+  background: var(--ink-muted);
+}
+
+.labsa-legend-line {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  flex: none;
+}
+
+.labsa-legend-line.labs-a-line--teal {
+  background: var(--teal);
+}
+
+.labsa-legend-line.labs-a-line--rust {
+  background: var(--rust);
+}
+
+.labsa-check-mark {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   Experiment 1.1 — PermutationLab
+   ========================================================================== */
+
+.labsa-perm-stage {
+  padding: 8px 8px 6px;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(180deg, rgba(236, 230, 217, 0.4), rgba(251, 249, 244, 0.2));
+}
+
+.labsa-arc-svg {
+  display: block;
+  width: 100%;
+  height: 62px;
+  overflow: visible;
+  transition: opacity 0.15s var(--ease);
+}
+
+.labsa-arc-svg.is-hidden {
+  opacity: 0;
+}
+
+.labsa-arc path {
+  fill: none;
+  stroke: rgba(15, 95, 90, 0.42);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition:
+    stroke 0.15s var(--ease),
+    stroke-width 0.15s var(--ease);
+}
+
+.labsa-arc circle {
+  fill: rgba(15, 95, 90, 0.52);
+  transition: fill 0.15s var(--ease);
+}
+
+.labsa-arc.is-focus path {
+  stroke: var(--rust);
+  stroke-width: 2.3;
+}
+
+.labsa-arc.is-focus circle {
+  fill: var(--rust);
+}
+
+.labsa-arc.is-dim path {
+  stroke: rgba(27, 37, 36, 0.1);
+}
+
+.labsa-arc.is-dim circle {
+  fill: rgba(27, 37, 36, 0.13);
+}
+
+.labsa-arc-empty {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--ink-faint);
+}
+
+.labsa-tiles {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 3px 0 0;
+}
+
+.labsa-tile-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  touch-action: none;
+  transition: opacity 0.15s var(--ease);
+}
+
+.labsa-tile-wrap.is-dragging {
+  z-index: 8;
+}
+
+.labsa-tile-wrap.is-muted {
+  opacity: 0.48;
+}
+
+.labsa-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition:
+    border-color 0.15s var(--ease),
+    background 0.15s var(--ease),
+    color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+.labsa-tile:hover {
+  border-color: var(--teal);
+  background: var(--teal-wash);
+}
+
+.labsa-tile.is-linked {
+  border-color: rgba(15, 95, 90, 0.55);
+  background: var(--teal-wash);
+  color: var(--teal-deep);
+}
+
+.labsa-tile.is-selected {
+  border-color: var(--rust);
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+  box-shadow: inset 0 0 0 1px var(--rust);
+}
+
+.labsa-tile-wrap.is-dragging .labsa-tile {
+  border-color: var(--teal);
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(27, 37, 36, 0.18);
+  cursor: grabbing;
+}
+
+.labsa-tile:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+}
+
+.labsa-tile-value {
+  display: block;
+  transform: translateY(1px);
+}
+
+.labsa-tile-badge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  min-width: 14px;
+  padding: 1px 3px;
+  border: 1px solid rgba(176, 81, 43, 0.38);
+  border-radius: 2px;
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-tile-pos {
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-tile-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 12px;
+  margin-top: 8px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.labsa-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  min-height: 44px;
+  margin: 8px 0 10px;
+  padding: 6px 10px;
+  border: 1px dashed var(--hairline);
+  background: rgba(255, 255, 255, 0.3);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.labsa-selection-bar.is-active {
+  border-style: solid;
+  border-color: rgba(176, 81, 43, 0.38);
+  background: rgba(251, 242, 236, 0.6);
+}
+
+.labsa-selection-text {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+
+.labsa-selection-text strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rust-deep);
+}
+
+.labsa-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.labsa-selection-actions .lab-btn--sm {
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 11px;
+  background: var(--paper-light);
+}
+
+.labs-a-perm-stats {
+  margin-top: 0;
+}
+
+.labsa-stat-note {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-pair-panel {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.labsa-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+
+.labsa-panel-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.labsa-panel-count {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--teal-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.labsa-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.labsa-pair {
+  min-height: 30px;
+  padding: 3px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--paper-light);
+  color: var(--teal-deep);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.labsa-pair:hover,
+.labsa-pair:focus-visible {
+  border-color: var(--teal);
+  background: var(--teal-wash);
+}
+
+.labsa-pair.is-active {
+  border-color: var(--rust);
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+}
+
+.labsa-empty {
+  padding: 8px 10px;
+  border-left: 2px solid var(--sand);
+  background: rgba(236, 230, 217, 0.42);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.labs-a-pairs-hint {
+  margin-top: 9px;
+}
+
+/* contribution table */
+
+.labsa-contrib {
+  border: 1px solid var(--hairline);
+  background: var(--paper-light);
+}
+
+.labsa-contrib-row {
+  display: grid;
+  grid-template-columns: 58px 42px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: left;
+  transition: background 0.15s var(--ease);
+}
+
+.labsa-contrib-row:last-child {
+  border-bottom: 0;
+}
+
+.labsa-contrib-row.is-head {
+  min-height: 28px;
+  padding: 5px 9px;
+  background: var(--paper-deep);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.labsa-contrib-row:not(.is-head):hover,
+.labsa-contrib-row:not(.is-head):focus-visible {
+  background: var(--teal-wash);
+}
+
+.labsa-contrib-row.is-active {
+  background: var(--rust-wash);
+  box-shadow: inset 2px 0 0 var(--rust);
+}
+
+.labsa-contrib-pos {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-contrib-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-contrib-smaller {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.labsa-contrib-none {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+.labsa-contrib-count {
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--teal-deep);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.labsa-contrib-row.is-head .labsa-contrib-count {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  color: var(--ink-muted);
+}
+
+.labsa-contrib-row.is-active .labsa-contrib-count {
+  color: var(--rust-deep);
+}
+
+.labsa-contrib-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.labsa-contrib-sum {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  color: var(--teal-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Experiment 1.2 — Det2Lab
+   ========================================================================== */
+
+.labs-a-det2-grid {
+  margin-top: 2px;
+}
+
+.labs-a-det2-stats {
+  margin-top: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.labs-a-plot-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labsa-plot-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.labsa-plot-bg {
+  fill: #f8f5ee;
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.labsa-grid-line {
+  stroke: rgba(27, 37, 36, 0.09);
+  stroke-width: 1;
+}
+
+.labsa-axis-line {
+  stroke: #8b928d;
+  stroke-width: 1.2;
+}
+
+.labsa-axis-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  fill: var(--ink-muted);
+}
+
+.labsa-tick {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  fill: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-origin-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  fill: var(--ink-soft);
+}
+
+.labsa-unit-square {
+  fill: rgba(200, 183, 143, 0.34);
+  stroke: var(--sand-deep);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.labsa-parallelogram {
+  stroke-width: 1.7;
+}
+
+.labsa-parallelogram.is-positive {
+  fill: rgba(15, 95, 90, 0.16);
+  stroke: var(--teal);
+}
+
+.labsa-parallelogram.is-negative {
+  fill: rgba(176, 81, 43, 0.16);
+  stroke: var(--rust);
+}
+
+.labsa-parallelogram.is-zero {
+  fill: rgba(176, 81, 43, 0.06);
+  stroke: var(--rust);
+  stroke-dasharray: 5 3;
+}
+
+.labsa-vector {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.labsa-vector.labs-a-vector--teal {
+  stroke: var(--teal);
+}
+
+.labsa-vector.labs-a-vector--rust {
+  stroke: var(--rust);
+}
+
+.labsa-vector.labs-a-vector--ink {
+  stroke: var(--ink-muted);
+}
+
+.labsa-dot {
+  stroke: #f8f5ee;
+  stroke-width: 1.2;
+}
+
+.labsa-dot.labs-a-dot--teal {
+  fill: var(--teal);
+}
+
+.labsa-dot.labs-a-dot--rust {
+  fill: var(--rust);
+}
+
+.labsa-dot.labs-a-dot--muted {
+  fill: var(--ink-muted);
+}
+
+.labsa-dot.labs-a-dot--ink {
+  fill: var(--ink);
+}
+
+.labsa-plot-label {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: #f8f5ee;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-plot-label.labs-a-plot-label--sand {
+  fill: #7a6b45;
+}
+
+.labsa-plot-label.labs-a-plot-label--teal {
+  fill: var(--teal-deep);
+}
+
+.labsa-plot-label.labs-a-plot-label--rust {
+  fill: var(--rust-deep);
+}
+
+.labsa-plot-label.labs-a-plot-label--ink {
+  fill: var(--ink-soft);
+}
+
+.labs-a-plot-legend {
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   Experiment 1.3 — Det3Lab
+   ========================================================================== */
+
+.labs-a-det3-grid {
+  margin-top: 2px;
+}
+
+.labs-a-six-note {
+  font-size: 11.5px;
+  line-height: 1.9;
+}
+
+.labs-a-six-note sub {
+  font-size: 0.72em;
+}
+
+.labs-a-six-note strong {
+  color: var(--teal-deep);
+}
+
+.labsa-step-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--hairline);
+  background: rgba(236, 230, 217, 0.35);
+}
+
+.labsa-step-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.labsa-step-count {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-step-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.labsa-step-seg {
+  width: 20px;
+  height: 4px;
+  border-radius: 1px;
+  background: rgba(27, 37, 36, 0.13);
+  transition:
+    background 0.2s var(--ease),
+    height 0.2s var(--ease);
+}
+
+.labsa-step-seg.is-done.is-pos {
+  background: var(--teal);
+}
+
+.labsa-step-seg.is-done.is-neg {
+  background: var(--rust);
+}
+
+.labsa-step-seg.is-current {
+  height: 7px;
+}
+
+.labsa-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.labsa-step-actions .lab-btn {
+  min-height: 34px;
+  padding: 4px 7px;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.labsa-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.labsa-mini {
+  display: inline-grid;
+  grid-template-columns: 32px repeat(3, 40px);
+  gap: 3px;
+  align-items: center;
+  align-self: flex-start;
+}
+
+.labsa-mini-colhead {
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.labsa-mini-rowhead {
+  padding-right: 3px;
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.labsa-mini-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--paper-light);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+
+.labsa-mini-cell.is-current.is-pos {
+  border-color: var(--teal);
+  background: var(--teal-wash);
+  color: var(--teal-deep);
+  box-shadow: inset 0 0 0 1px var(--teal);
+  font-weight: 600;
+}
+
+.labsa-mini-cell.is-current.is-neg {
+  border-color: var(--rust);
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+  box-shadow: inset 0 0 0 1px var(--rust);
+  font-weight: 600;
+}
+
+.labsa-current-info {
+  min-height: 88px;
+  padding: 9px 10px;
+  border-left: 2px solid var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.labsa-current-info.is-active {
+  border-left-color: var(--teal);
+}
+
+.labsa-current-info.is-active.is-neg {
+  border-left-color: var(--rust);
+}
+
+.labsa-current-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.labsa-current-step {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-current-head .labsa-term-symbol {
+  font-size: 15px;
+}
+
+.labsa-current-meta,
+.labsa-current-calc {
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.labsa-current-meta {
+  margin-bottom: 3px;
+}
+
+.labsa-current-info sup {
+  font-size: 8.5px;
+}
+
+.labsa-current-calc strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal-deep);
+}
+
+.labsa-term-sign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.labsa-term-sign.is-plus {
+  background: var(--teal-wash);
+  color: var(--teal-deep);
+}
+
+.labsa-term-sign.is-minus {
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+}
+
+.labsa-term-symbol {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.labsa-term-symbol sub {
+  font-size: 0.68em;
+}
+
+.labsa-term-mul {
+  margin: 0 2px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.labs-a-det3-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.labs-a-det3-stats + .labs-a-formula-box {
+  margin-top: 0;
+}
+
+.labsa-terms-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.labsa-term-group {
+  padding: 11px 12px;
+}
+
+.labsa-term-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.labsa-term-group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.labsa-sign-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.labsa-sign-dot.is-pos {
+  background: var(--teal);
+}
+
+.labsa-sign-dot.is-neg {
+  background: var(--rust);
+}
+
+.labsa-term-group-sub {
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.labsa-term-group-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-term-group-sum strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-term-group.is-pos .labsa-term-group-sum strong {
+  color: var(--teal-deep);
+}
+
+.labsa-term-group.is-neg .labsa-term-group-sum strong {
+  color: var(--rust-deep);
+}
+
+.labsa-term-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.labsa-term {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  transition:
+    background 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    opacity 0.2s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+.labsa-term.is-plus:hover {
+  border-color: rgba(15, 95, 90, 0.4);
+  background: var(--teal-wash);
+}
+
+.labsa-term.is-minus:hover {
+  border-color: rgba(176, 81, 43, 0.4);
+  background: var(--rust-wash);
+}
+
+.labsa-term.is-plus.is-current {
+  border-color: rgba(15, 95, 90, 0.55);
+  background: var(--teal-wash);
+  box-shadow: inset 2px 0 0 var(--teal);
+}
+
+.labsa-term.is-minus.is-current {
+  border-color: rgba(176, 81, 43, 0.55);
+  background: var(--rust-wash);
+  box-shadow: inset 2px 0 0 var(--rust);
+}
+
+.labsa-term.is-future {
+  opacity: 0.46;
+}
+
+.labsa-term.is-future:hover,
+.labsa-term.is-future:focus-visible {
+  opacity: 0.88;
+}
+
+.labsa-term-idx {
+  flex: none;
+  width: 14px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.labsa-term-main {
+  display: flex;
+  flex: 1 1 110px;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.labsa-term-symbol-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.labsa-term-meta {
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.labsa-term-value {
+  flex: 0 1 auto;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.labsa-term-value strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.labsa-term.is-current.is-plus .labsa-term-value strong {
+  color: var(--teal-deep);
+}
+
+.labsa-term.is-current.is-minus .labsa-term-value strong {
+  color: var(--rust-deep);
+}
+
+.labsa-term-eq {
+  margin: 0 3px;
+  color: var(--ink-faint);
+}
+
+.labsa-term-flag {
+  flex: none;
+  padding: 1px 4px;
+  border-radius: 1px;
+  background: var(--teal);
+  color: var(--paper-light);
+  font-family: var(--font-ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.labsa-term.is-minus .labsa-term-flag {
+  background: var(--rust);
+}
+
+/* ==========================================================================
+   Experiment 1.5 — SplitLab
+   ========================================================================== */
+
+.labs-a-split-grid {
+  margin-top: 2px;
+}
+
+.labs-a-panel-title-gap {
+  margin-top: 13px;
+}
+
+.labsa-edit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.labsa-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.labsa-edit-label {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.labsa-uv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 16px;
+}
+
+.labsa-uv-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.labsa-uv-check > span:first-child {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-static-matrix,
+.labsa-static-vec {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.labsa-static-matrix .matrix-static-grid {
+  grid-template-columns: repeat(3, 36px);
+  gap: 4px;
+  padding: 0;
+}
+
+.labsa-static-vec .matrix-static-grid {
+  gap: 3px;
+  padding: 0;
+}
+
+.labsa-static-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.labsa-static-vec .labsa-static-cell {
+  width: 38px;
+  height: 30px;
+}
+
+.labsa-static-cell.is-split {
+  font-weight: 600;
+}
+
+.labsa-static-cell.is-whole {
+  border-color: var(--sand-deep);
+  background: var(--sand-light);
+  color: var(--ink);
+}
+
+.labsa-static-cell.is-u {
+  border-color: var(--teal);
+  background: var(--teal-wash);
+  color: var(--teal-deep);
+}
+
+.labsa-static-cell.is-v {
+  border-color: var(--rust);
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+}
+
+.labs-a-split-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.labsa-split-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 2px;
+}
+
+.labsa-split-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.labsa-split-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.labsa-split-tag {
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-split-tag.is-a {
+  color: var(--ink-muted);
+}
+
+.labsa-split-tag.is-u {
+  color: var(--teal-deep);
+}
+
+.labsa-split-tag.is-v {
+  color: var(--rust-deep);
+}
+
+.labsa-split-det {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.labsa-split-det strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.labsa-split-det.is-pos strong {
+  color: var(--teal-deep);
+}
+
+.labsa-split-det.is-neg strong {
+  color: var(--rust-deep);
+}
+
+.labsa-split-branch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 7px;
+  max-width: 100%;
+  padding: 7px 9px;
+  border: 1px dashed var(--hairline-strong);
+  background: rgba(236, 230, 217, 0.28);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.labsa-branch-item {
+  padding: 2px 6px;
+  border: 1px solid rgba(157, 138, 95, 0.42);
+  border-radius: 2px;
+  background: rgba(232, 223, 201, 0.55);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-branch-op {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.labsa-vec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.labsa-vec-chip.is-u {
+  border-color: rgba(15, 95, 90, 0.42);
+  background: var(--teal-wash);
+  color: var(--teal-deep);
+}
+
+.labsa-vec-chip.is-v {
+  border-color: rgba(176, 81, 43, 0.42);
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+}
+
+.labsa-split-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.labsa-eq {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-deep);
+}
+
+.labsa-eq-formula {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.labsa-eq-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.labsa-eq-label {
+  min-width: 72px;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.labsa-eq-op {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.labsa-eq-num {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.labsa-eq-num.is-a {
+  color: var(--ink);
+}
+
+.labsa-eq-num.is-b {
+  color: var(--teal-deep);
+}
+
+.labsa-eq-num.is-c {
+  color: var(--rust);
+}
+
+.labsa-eq-num.is-sum {
+  color: var(--teal-deep);
+}
+
+.labsa-eq-check {
+  margin-left: 3px;
+  padding: 1px 6px;
+  border: 1px solid rgba(15, 95, 90, 0.35);
+  border-radius: 2px;
+  background: var(--teal-wash);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--teal-deep);
+  white-space: nowrap;
+}
+
+.labsa-eq-check.is-bad {
+  border-color: rgba(176, 81, 43, 0.4);
+  background: var(--rust-wash);
+  color: var(--rust-deep);
+}
+
+.labs-a-split-legend {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .labsa-toolbar {
+    gap: 7px 10px;
+  }
+
+  .labs-a-toolgroup--actions {
+    margin-left: 0;
+  }
+
+  .labsa-term-group {
+    padding: 10px 10px;
+  }
+
+  .labsa-eq-label {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .labsa-toolbar .segmented button,
+  .labsa-col .segmented button {
+    min-height: 34px;
+    min-width: 36px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+
+  .labsa-toolbar .lab-btn {
+    min-height: 36px;
+    padding: 5px 10px;
+  }
+
+  .labsa-pair {
+    min-height: 34px;
+  }
+
+  .labsa-tiles {
+    gap: 6px;
+  }
+
+  .labsa-tile {
+    width: 44px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .labsa-tile-badge {
+    top: 2px;
+    right: 3px;
+    min-width: 13px;
+    font-size: 9px;
+    padding: 0 2px;
+  }
+
+  .labsa-tile-pos {
+    font-size: 9px;
+  }
+
+  .labsa-contrib-row {
+    grid-template-columns: 50px 32px minmax(0, 1fr) 32px;
+    gap: 5px;
+    padding: 6px 7px;
+  }
+
+  .labsa-contrib-row.is-head {
+    padding: 5px 7px;
+  }
+
+  .labsa-contrib-value {
+    font-size: 15px;
+  }
+
+  .labsa-contrib-smaller {
+    font-size: 12.5px;
+  }
+
+  .labsa-contrib-count {
+    font-size: 14px;
+  }
+
+  .labsa-terms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .labsa-term {
+    padding: 7px 7px;
+  }
+
+  .labsa-mini {
+    grid-template-columns: 30px repeat(3, 38px);
+  }
+
+  .labsa-mini-cell {
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .labs-a-formula-box {
+    padding: 9px 10px;
+  }
+
+  .labsa-pair-panel {
+    padding: 10px 10px;
+  }
+
+  .labsa-split-pair {
+    gap: 8px 12px;
+  }
+
+  .labsa-split-branch {
+    padding: 6px 8px;
+  }
+
+  .labsa-eq {
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .labs-a-perm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 385px) {
+  .labsa-tiles {
+    gap: 5px;
+  }
+
+  .labsa-tile {
+    width: 40px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .labsa-tile-legend {
+    gap: 2px 9px;
+    font-size: 9px;
+  }
+
+  .labsa-step-track {
+    gap: 2px;
+  }
+
+  .labsa-step-seg {
+    width: 15px;
+  }
+
+  .labsa-step-actions .lab-btn {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .labsa-term-value {
+    font-size: 12px;
+  }
+
+  .labsa-term-flag {
+    display: none;
+  }
+
+  .labsa-split-tag {
+    font-size: 9px;
+  }
+
+  .labsa-static-matrix .matrix-static-grid {
+    grid-template-columns: repeat(3, 32px);
+  }
+
+  .labsa-static-cell {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .labsa-split-pair {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labsa-tile,
+  .labsa-tile-wrap,
+  .labsa-term,
+  .labsa-mini-cell,
+  .labsa-arc path,
+  .labsa-arc circle,
+  .labsa-step-seg {
+    transition: none !important;
+  }
+}

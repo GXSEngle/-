@@ -1,0 +1,89 @@
+import { useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { MobileHeader } from '@/components/layout/MobileHeader';
+import { ReadingProvider, useReading } from '@/components/layout/ReadingContext';
+import { Sidebar } from '@/components/layout/Sidebar';
+import { Chapter2ExamPage } from '@/pages/Chapter2ExamPage';
+import { Chapter2PracticePage } from '@/pages/Chapter2PracticePage';
+import { ChapterReadingPage } from '@/pages/ChapterReadingPage';
+import { ContentsPage } from '@/pages/ContentsPage';
+import { ExamPage } from '@/pages/ExamPage';
+import { GuidePage } from '@/pages/GuidePage';
+import { PlannedChapterPage } from '@/pages/PlannedChapterPage';
+import { PracticePage } from '@/pages/PracticePage';
+
+function AppShell() {
+  const location = useLocation();
+  const { activeAnchor, progress } = useReading();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const onReading =
+    location.pathname === '/' ||
+    location.pathname === '/chapter/1' ||
+    location.pathname === '/chapter/2';
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!onReading && !location.hash) window.scrollTo({ top: 0 });
+  }, [location.pathname, location.hash, onReading]);
+
+  return (
+    <div className="app-shell">
+      <a href="#main-content" className="skip-link">
+        跳到正文
+      </a>
+      <Sidebar
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        activeAnchor={activeAnchor}
+        progress={progress}
+      />
+      <div
+        className={`sidebar-backdrop${mobileOpen ? ' is-open' : ''}`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+      <MobileHeader open={mobileOpen} onOpen={() => setMobileOpen(true)} progress={progress} />
+      <main id="main-content" className="app-main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<ChapterReadingPage chapterId={1} />} />
+          <Route path="/chapter/1" element={<ChapterReadingPage chapterId={1} />} />
+          <Route path="/chapter/2" element={<ChapterReadingPage chapterId={2} />} />
+          <Route path="/chapter/2/practice" element={<Chapter2PracticePage />} />
+          <Route path="/chapter/2/exam" element={<Chapter2ExamPage />} />
+          <Route path="/chapter/:chapterId" element={<PlannedChapterPage />} />
+          <Route path="/contents" element={<ContentsPage />} />
+          <Route path="/guide" element={<GuidePage />} />
+          <Route path="/practice" element={<PracticePage />} />
+          <Route path="/exam" element={<ExamPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ReadingProvider>
+      <AppShell />
+    </ReadingProvider>
+  );
+}
